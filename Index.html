@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Draw Demo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10152b;color:white;
+ font-family:Arial;text-align:center
+}
+header{background:#202b50;padding:20px}
+h1{color:#ffd54a}
+.container{padding:18px}
+.card{
+ background:#202b50;padding:20px;
+ border-radius:16px;margin:18px auto;
+ max-width:420px
+}
+.prize{font-size:65px}
+input{
+ padding:14px;width:90%;border:0;
+ border-radius:8px;margin:10px
+}
+button{
+ background:#ffd54a;border:0;padding:14px 25px;
+ border-radius:9px;font-weight:bold;font-size:16px;
+ margin:10px;cursor:pointer
+}
+#result{color:#ffd54a;font-size:22px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎁 LUCKY DRAW 🎁</h1>
+<p>Welcome to Lucky Draw Demo</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🏆 FIRST PRIZE</h2>
+<div class="prize">📱</div>
+<h2>iPhone 15</h2>
+<p>128GB</p>
+</div>
+
+<div class="card">
+<h2>🏆 SECOND PRIZE</h2>
+<div class="prize">🏍️</div>
+<h2>Yamaha MT-15</h2>
+</div>
+
+<div class="card">
+<h2>🎟️ Free Demo Entry</h2>
+<input id="name" placeholder="Enter Your Name">
+<br>
+<button onclick="join()">Get Demo Ticket</button>
+<p id="ticket"></p>
+</div>
+
+<div class="card">
+<h2>Participants</h2>
+<p id="count">0</p>
+<ul id="list"></ul>
+</div>
+
+<div class="card">
+<h2>🏆 Demo Winner</h2>
+<button onclick="draw()">Select Demo Winner</button>
+<p id="result"></p>
+</div>
+
+<p>Demo only. No real ticket sales or prizes.</p>
+</div>
+
+<script>
+let people=[];
+let number=1001;
+
+function join(){
+ let name=document.getElementById("name").value.trim();
+ if(!name){
+  alert("Please enter your name");
+  return;
+ }
+ let ticketNo="DEMO"+number++;
+ people.push({name:name,ticket:ticketNo});
+ document.getElementById("ticket").innerText=
+ "Your Demo Ticket: "+ticketNo;
+ document.getElementById("name").value="";
+ document.getElementById("count").innerText=people.length;
+ document.getElementById("list").innerHTML=
+ people.map(p=>"<li>"+p.name+" - "+p.ticket+"</li>").join("");
+}
+
+function draw(){
+ if(people.length===0){
+  alert("No participants");
+  return;
+ }
+ let winner=people[Math.floor(Math.random()*people.length)];
+ document.getElementById("result").innerText=
+ "🏆 Demo Winner: "+winner.name;
+}
+</script>
+
+</body>
+  </html>
+  
