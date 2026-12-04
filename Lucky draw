@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Draw</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10152b;color:white;font-family:Arial;text-align:center}
+header{padding:24px;background:#202b50}
+h1{color:#ffd54a;font-size:32px}
+main{padding:22px}
+.card{background:#202b50;padding:25px;border-radius:18px;margin:20px auto;max-width:420px}
+.prize{font-size:65px}
+button{background:#ffc83d;color:#171717;border:0;padding:14px 25px;border-radius:10px;font-size:17px;font-weight:bold;margin:10px;cursor:pointer}
+input{padding:13px;width:90%;border-radius:8px;border:0;margin:10px;font-size:16px}
+#result{color:#ffd54a;font-size:23px;font-weight:bold;margin:20px}
+li{padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>🎁 LUCKY DRAW 🎁</h1>
+<p>Welcome to Lucky Draw</p>
+</header>
+<main>
+<div class="card">
+<div class="prize">🏆</div>
+<h2>Grand Prize</h2>
+<h3>Special Gift</h3>
+<p>Free Demo Lucky Draw</p>
+</div>
+
+<div class="card">
+<h2>Enter Your Name</h2>
+<input id="name" placeholder="Your Full Name">
+<button onclick="join()">Join Free Draw</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Participants</h2>
+<p id="count">0 Participants</p>
+<ul id="list"></ul>
+</div>
+
+<div class="card">
+<h2>Winner Selection</h2>
+<button onclick="draw()">Select Demo Winner</button>
+<div id="result"></div>
+</div>
+</main>
+<script>
+let people=[];
+function join(){
+let n=document.getElementById("name").value.trim();
+if(!n){alert("Enter your name");return;}
+if(people.includes(n)){alert("Already joined");return;}
+people.push(n);
+document.getElementById("name").value="";
+document.getElementById("count").innerText=people.length+" Participants";
+document.getElementById("list").innerHTML=
+people.map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
+document.getElementById("message").innerText="Successfully joined!";
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function draw(){
+if(people.length===0){alert("No participants yet");return;}
+let winner=people[Math.floor(Math.random()*people.length)];
+document.getElementById("result").innerText="🏆 "+winner;
+}
+</script>
+</body>
+</html>
