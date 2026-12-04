@@ -1,3 +1,4 @@
+",'
 
 <!DOCTYPE html>
 <html lang="hi">
@@ -65,13 +66,4 @@ people.map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
 document.getElementById("message").innerText="Successfully joined!";
 }
 function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function draw(){
-if(people.length===0){alert("No participants yet");return;}
-let winner=people[Math.floor(Math.random()*people.length)];
-document.getElementById("result").innerText="🏆 "+winner;
-}
-</script>
-</body>
-</html>
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
