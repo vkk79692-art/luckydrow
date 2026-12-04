@@ -1,70 +1,196 @@
-
-",'
-
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Draw</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#10152b;color:white;font-family:Arial;text-align:center}
-header{padding:24px;background:#202b50}
-h1{color:#ffd54a;font-size:32px}
-main{padding:22px}
-.card{background:#202b50;padding:25px;border-radius:18px;margin:20px auto;max-width:420px}
-.prize{font-size:65px}
-button{background:#ffc83d;color:#171717;border:0;padding:14px 25px;border-radius:10px;font-size:17px;font-weight:bold;margin:10px;cursor:pointer}
-input{padding:13px;width:90%;border-radius:8px;border:0;margin:10px;font-size:16px}
-#result{color:#ffd54a;font-size:23px;font-weight:bold;margin:20px}
-li{padding:8px;text-align:left}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Draw 500</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      text-align: center;
+      color: #38bdf8;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+    }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-add { background: #38bdf8; color: #0f172a; }
+    .btn-500 { background: #a855f7; color: #fff; }
+    .btn-draw { background: #22c55e; color: #052e16; width: 100%; padding: 13px; font-size: 16px; }
+    .btn-clear { background: #ef4444; color: #fff; }
+    .info {
+      display: flex;
+      justify-content: space-between;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .result-box {
+      background: #064e3b;
+      border: 1px solid #34d399;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .result-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-top: 6px;
+    }
+    .list-box {
+      max-height: 280px;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 6px;
+    }
+    .chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .chip.win {
+      background: #16a34a;
+      color: #fff;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>🎁 LUCKY DRAW 🎁</h1>
-<p>Welcome to Lucky Draw</p>
-</header>
-<main>
-<div class="card">
-<div class="prize">🏆</div>
-<h2>Grand Prize</h2>
-<h3>Special Gift</h3>
-<p>Free Demo Lucky Draw</p>
-</div>
+  <div class="wrap">
+    <h2>Lucky Draw 500</h2>
 
-<div class="card">
-<h2>Enter Your Name</h2>
-<input id="name" placeholder="Your Full Name">
-<button onclick="join()">Join Free Draw</button>
-<p id="message"></p>
-</div>
+    <div class="row">
+      <input id="nameInput" type="text" placeholder="Enter name or ticket number" />
+      <button class="btn-add" onclick="addItem()">Add</button>
+      <button class="btn-500" onclick="load500()">Load 1-500</button>
+      <button class="btn-clear" onclick="clearItems()">Clear</button>
+    </div>
 
-<div class="card">
-<h2>Participants</h2>
-<p id="count">0 Participants</p>
-<ul id="list"></ul>
-</div>
+    <div class="info">
+      <span>Entries: <strong id="count">0</strong> / 500</span>
+      <span>Status: <strong id="status">Ready</strong></span>
+    </div>
 
-<div class="card">
-<h2>Winner Selection</h2>
-<button onclick="draw()">Select Demo Winner</button>
-<div id="result"></div>
-</div>
-</main>
-<script>
-let people=[];
-function join(){
-let n=document.getElementById("name").value.trim();
-if(!n){alert("Enter your name");return;}
-if(people.includes(n)){alert("Already joined");return;}
-people.push(n);
-document.getElementById("name").value="";
-document.getElementById("count").innerText=people.length+" Participants";
-document.getElementById("list").innerHTML=
-people.map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
-document.getElementById("message").innerText="Successfully joined!";
-}
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
+    <div class="result-box">
+      <div>Winner</div>
+      <div class="result-num" id="winnerText">None yet</div>
+    </div>
+
+    <button class="btn-draw" onclick="drawWinner()">Start Lucky Draw</button>
+
+    <div class="list-box" id="listBox"></div>
+  </div>
+
+  <script>
+    const LIMIT = 500;
+    let pool = JSON.parse(localStorage.getItem("drawPoolV2") || "[]");
+    let winIdx = -1;
+
+    function render() {
+      localStorage.setItem("drawPoolV2", JSON.stringify(pool));
+      document.getElementById("count").textContent = pool.length;
+      const box = document.getElementById("listBox");
+      box.innerHTML = "";
+      pool.forEach((entry, i) => {
+        const el = document.createElement("div");
+        el.className = "chip" + (i === winIdx ? " win" : "");
+        el.textContent = (i + 1) + ". " + entry;
+        box.appendChild(el);
+      });
+    }
+
+    function addItem() {
+      if (pool.length >= LIMIT) {
+        alert("Maximum 500 entries allowed.");
+        return;
+      }
+      const inp = document.getElementById("nameInput");
+      const val = inp.value.trim() || ("Ticket " + (pool.length + 1));
+      pool.push(val);
+      inp.value = "";
+      document.getElementById("status").textContent = "Added";
+      render();
+    }
+
+    function load500() {
+      pool = [];
+      for (let i = 1; i <= LIMIT; i++) {
+        pool.push("Ticket " + i);
+      }
+      winIdx = -1;
+      document.getElementById("winnerText").textContent = "None yet";
+      document.getElementById("status").textContent = "500 Loaded";
+      render();
+    }
+
+    function drawWinner() {
+      if (!pool.length) {
+        alert("Please add entries or click Load 1-500 first.");
+        return;
+      }
+      winIdx = Math.floor(Math.random() * pool.length);
+      document.getElementById("winnerText").textContent =
+        "#" + (winIdx + 1) + " - " + pool[winIdx];
+      document.getElementById("status").textContent = "Winner Selected";
+      render();
+    }
+
+    function clearItems() {
+      pool = [];
+      winIdx = -1;
+      document.getElementById("winnerText").textContent = "None yet";
+      document.getElementById("status").textContent = "Cleared";
+      render();
+    }
+
+    render();
+  </script>
+</body>
+  </html>
+  
